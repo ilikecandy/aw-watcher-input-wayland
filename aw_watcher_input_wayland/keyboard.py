@@ -64,10 +64,8 @@ _CATEGORIES: dict[str, set[int]] = {
 
 # Build keycode -> human-readable name mapping (from ecodes.KEY dict)
 _KEY_NAMES: dict[int, str] = {}
-for _name, _code in ecodes.KEY.items():
-    if isinstance(_code, int) and not _name.startswith("KEY_"):
-        _KEY_NAMES[_code] = _name.lower()
-    elif isinstance(_code, int):
+for _code, _name in ecodes.KEY.items():
+    if isinstance(_code, int) and isinstance(_name, str):
         _KEY_NAMES[_code] = _name.removeprefix("KEY_").lower()
 
 # Pre-compute category mapping: keycode -> category name

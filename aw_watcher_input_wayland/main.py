@@ -141,6 +141,7 @@ def main(host: str, port: int, poll_time: float, testing: bool, monitor: bool, v
             kbd_data = keyboard.next_event()
             mouse_data = mouse.next_event()
             hidpp_data = hidpp.next_event()
+            per_key_data = keyboard.next_event_per_key()
 
             merged: dict[str, int | float] = {}
             for field in _KBD_FIELDS:
@@ -154,6 +155,11 @@ def main(host: str, port: int, poll_time: float, testing: bool, monitor: bool, v
                     field = f"clicks_{btn}"
                     merged[field] = merged.get(field, 0) + cnt
                     merged["clicks"] = merged.get("clicks", 0) + cnt
+
+            # Merge per-key press counts across all keyboard devices
+            for pk in per_key_data.values():
+                for key_name, cnt in pk.items():
+                    merged[f"key_{key_name}"] = merged.get(f"key_{key_name}", 0) + cnt
 
             pulsetime = 0.0
             nonzero_fields = {k: v for k, v in merged.items() if v and v != 0}
