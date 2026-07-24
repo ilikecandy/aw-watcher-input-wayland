@@ -1,0 +1,23 @@
+[project]
+name = "aw-watcher-input-wayland"
+version = "0.1.0"
+description = "Keyboard and mouse activity counter for ActivityWatch on Wayland (and X11)"
+readme = "README.md"
+license = { text = "MPL-2.0" }
+requires-python = ">=3.10"
+dependencies = [
+    "evdev>=1.6",
+    "requests>=2.28",
+    "click>=8.0",
+    "rich>=13.0",
+]
+
+[project.scripts]
+aw-watcher-input-wayland = "aw_watcher_input_wayland.main:main"
+
+[tool.setuptools.packages.find]
+include = ["aw_watcher_input_wayland*"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"

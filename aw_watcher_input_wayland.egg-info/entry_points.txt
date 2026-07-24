@@ -1,0 +1,2 @@
+[console_scripts]
+aw-watcher-input-wayland = aw_watcher_input_wayland.main:main
